@@ -24,8 +24,8 @@ CSRCS	= nsinstall.c pathsub.c
 PLSRCS	= nfspwd.pl
 
 ifneq ($(OS_ARCH),WINNT)
-PROGRAM	= $(OBJDIR)/nsinstall
-TARGETS = $(PROGRAM) $(OBJDIR)/$(PLSRCS:.pl=)
+PROGRAM	= nsinstall
+#TARGETS = $(PROGRAM) $(OBJDIR)/$(PLSRCS:.pl=)
 endif
 
 MKDEPENDENCIES =

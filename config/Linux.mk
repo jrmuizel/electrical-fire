@@ -18,8 +18,9 @@
 # Config stuff for Linux
 #
 
-#include $(DEPTH)/config/UNIX.mk
+include $(DEPTH)/config/UNIX.mk
 
+DEFAULT_COMPILER                = gcc
 CC				= gcc
 CXX				= g++
 AS				= gcc -c
@@ -29,6 +30,8 @@ MKMODULE		= ld -Ur -o $@
 
 WARNING_CFLAG	= -Wall
 
+# used by mkdepend
+X11INCLUDES             =   -I/usr/X11R6/include
 INCLUDES		+=  -I$(subst libgcc.a,include, \
                                       $(shell gcc -print-libgcc-file-name))
 ifeq ($(CPU_ARCH),x86)
@@ -46,8 +49,3 @@ DSO_LDFLAGS		= -Wl,export-dynamic
 DSO_LDOPTS		= -shared
 
 PERL			= perl
-
-ifeq ($(CXX), g++)
-OS_CFLAGS		+= -fhandle-exceptions
-endif
-
